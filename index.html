@@ -677,7 +677,8 @@ function renderFilTable(){
     rows=rows.filter(f=>filsComLinha.has(f.Filial));
   }
   rows=rows.filter(f=>(!regional||f.regional===regional)&&(!regiao||f.regiao===regiao));
-  rows=rows.filter(f=>(f.dev_val||0)>0||(f.vnd_val||0)>0);
+  const PICKUP_SET=['FAG','FAP'];
+  rows=rows.filter(f=>(f.dev_val||0)>0||(f.vnd_val||0)>0||PICKUP_SET.includes(f.Filial));
   const s=SS.FIL;
   rows.sort((a,b)=>{const av=a[s.c]??-Infinity,bv=b[s.c]??-Infinity;return av<bv?s.d:av>bv?-s.d:0;});
   document.getElementById('fil-count').textContent=`${rows.length} filiais`;
@@ -697,17 +698,17 @@ function renderFilTable(){
       ${th('% Dev/Venda','pct','FIL','renderFilTable',true)}
     </tr></thead><tbody>
     ${rows.map(f=>{
-      const p=f.pct;const cls=p>6?'ar':p>3.5?'wr':'';
-      const ptag=p==null?'<span class="tag tb">—</span>':p>6?`<span class="tag tr">${fp(p)}</span>`:p>3.5?`<span class="tag ta">${fp(p)}</span>`:`<span class="tag tg">${fp(p)}</span>`;
       const num=FM[f.Filial]?FM[f.Filial].num:'?';
-      const isPickup=f.vnd_val===0&&(f.Filial==='FAG'||f.Filial==='FAP');
+      const isPickup=f.Filial==='FAG'||f.Filial==='FAP';
+      const p=isPickup?null:f.pct;const cls=p>6?'ar':p>3.5?'wr':'';
+      const ptag=p==null?'<span class="tag tb">—</span>':p>6?`<span class="tag tr">${fp(p)}</span>`:p>3.5?`<span class="tag ta">${fp(p)}</span>`:`<span class="tag tg">${fp(p)}</span>`;
       return `<tr class="${cls}">
         <td><strong>${num} · ${f.Filial}</strong>${isPickup?' <span class="tag tb" title="Ponto de retirada">RET</span>':''}</td>
         <td>${f.loja||FM[f.Filial]?.loja||'—'}</td>
         <td>${f.estado||FM[f.Filial]?.estado||'—'}</td>
         <td>${f.regional||'—'}</td><td>${f.gerente||'—'}</td>
         <td>${f.supervisor||'—'}</td><td>${f.auditor||'—'}</td>
-        <td class="r">${f.vnd_val===0&&isPickup?'<span class="tag tb">Retirada</span>':fmtM(f.vnd_val)}</td>
+        <td class="r">${isPickup?'<span class="tag tb">Retirada</span>':fmtM(f.vnd_val)}</td>
         <td class="r"><strong>${fmtM(f.dev_val)}</strong></td>
         <td class="r">${(f.dev_qtd||0).toLocaleString('pt-BR')}</td>
         <td class="r">${f.notas||0}</td>
