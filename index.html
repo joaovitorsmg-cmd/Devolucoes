@@ -433,6 +433,7 @@ const fmt=v=>v==null?'—':'R$ '+Number(v).toLocaleString('pt-BR',{minimumFracti
 const fmtK=v=>v>=1e6?'R$ '+(v/1e6).toFixed(1)+'M':v>=1e3?'R$ '+(v/1e3).toFixed(0)+'K':fmt(v);
 const fmtM=v=>v>=1e9?'R$ '+(v/1e9).toFixed(2)+'Bi':v>=1e6?'R$ '+(v/1e6).toFixed(1)+'M':fmt(v);
 const fp=v=>v==null||isNaN(v)?'—':Number(v).toFixed(2)+'%';
+const n_filiais=D.filiais.length;
 const filLbl=s=>FM[s]?FM[s].num+' · '+FM[s].loja:s;
 const filShort=s=>FM[s]?FM[s].num+' · '+s:s;
 
@@ -441,6 +442,7 @@ function nav(id,el){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   el.classList.add('active');
+  if(id==='p-ov')ov();
   if(id==='p-fil')renderFil();
   if(id==='p-prod')renderProd();
   if(id==='p-cli')renderCli();
