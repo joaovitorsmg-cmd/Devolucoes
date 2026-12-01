@@ -517,7 +517,9 @@ th .si{opacity:.8;font-size:10px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-const REGIONAIS_BASE=[{"FILIAL":1,"SIGLA":"MTZ","LOJA":"GOIANIA","ESTADO":"GO","GERENTE":"REVALINO NETO","SUPERVISOR":"ERON LUIZ","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f01@agroquima.com.br"},{"FILIAL":3,"SIGLA":"ARG","LOJA":"ARAGUAÍNA","ESTADO":"TO","GERENTE":"FABIO AUGUSTO","SUPERVISOR":"MAGNO ALVES","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"magno.abreu@agroquima.com.br"},{"FILIAL":4,"SIGLA":"RVD","LOJA":"RIO VERDE","ESTADO":"GO","GERENTE":"WENDER PARTATA","SUPERVISOR":"NATANIELLE VARGAS","REGIONAL":"WENDER PARTATA","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f04@agroquima.com.br"},{"FILIAL":5,"SIGLA":"UBR","LOJA":"UBERLÂNDIA","ESTADO":"MG","GERENTE":"JOÃO CLÁUDIO","SUPERVISOR":"GISELE MARIA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"gisele@agroquima.com.br"},{"FILIAL":10,"SIGLA":"MAR","LOJA":"MARABÁ","ESTADO":"PA","GERENTE":"ENIO JOSAFE","SUPERVISOR":"LUCAS DAMACENO","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f10@agroquima.com.br"},{"FILIAL":11,"SIGLA":"JAT","LOJA":"JATAI","ESTADO":"GO","GERENTE":"RENATO TEODORO","SUPERVISOR":"LUBIA SILVA","REGIONAL":"WENDER PARTATA","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"lubia@agroquima.com.br"},{"FILIAL":12,"SIGLA":"CRI","LOJA":"CRISTALINA","ESTADO":"GO","GERENTE":"LORENA MOISES","SUPERVISOR":"MARCIA DE OLIVEIRA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"marcia@agroquima.com.br"},{"FILIAL":13,"SIGLA":"FAG","LOJA":"UBS","ESTADO":"GO","GERENTE":"EVANDRO MACEDO","SUPERVISOR":"KARINE GOMES","REGIONAL":"","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"karine.gomes@agroquima.com.br"},{"FILIAL":14,"SIGLA":"RED","LOJA":"REDENÇÃO","ESTADO":"PA","GERENTE":"ANDERSON PEREIRA","SUPERVISOR":"BARBARA PEREIRA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f14@agroquima.com.br"},{"FILIAL":16,"SIGLA":"IMP","LOJA":"IMPERATRIZ","ESTADO":"MA","GERENTE":"IALE MILHOMEM","SUPERVISOR":"ROSIANE CANDIDO","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f16@agroquima.com.br"},{"FILIAL":17,"SIGLA":"BAR","LOJA":"BARRA DO GARÇAS","ESTADO":"MT","GERENTE":"VINICIUS BRITO","SUPERVISOR":"KARINI SOARES","REGIONAL":"MATO GROSSO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"karini.soares@agroquima.com.br"},{"FILIAL":19,"SIGLA":"PAL","LOJA":"PALMAS","ESTADO":"TO","GERENTE":"MARLON GERMANO","SUPERVISOR":"PATRICIA PEREIRA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f19@agroquima.com.br"},{"FILIAL":21,"SIGLA":"MOZ","LOJA":"MOZARLÂNDIA","ESTADO":"GO","GERENTE":"THIAGO VAZ","SUPERVISOR":"NÚBIA GASPAROTTI","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f21@agroquima.com.br"},{"FILIAL":22,"SIGLA":"PGM","LOJA":"PARAGOMINAS","ESTADO":"PA","GERENTE":"CLEONE ALMEIDA","SUPERVISOR":"ARTHUR  SILVA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f22@agroquima.com.br"},{"FILIAL":23,"SIGLA":"SFX","LOJA":"SÃO FELIX DO XINGU","ESTADO":"PA","GERENTE":"PEDRO MACIEL","SUPERVISOR":"LANNA  KEROLAYNE","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f23@agroquima.com.br"},{"FILIAL":24,"SIGLA":"FAP","LOJA":"FABRICA APARECIDA","ESTADO":"GO","GERENTE":"ANNAPAULLA GARCIA","SUPERVISOR":"","REGIONAL":"","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"annapaulla@agroquima.com.br"},{"FILIAL":25,"SIGLA":"FCB","LOJA":"CUIABÁ","ESTADO":"MT","GERENTE":"GEOVANNY VIGILATO","SUPERVISOR":"JULIANA LIMA","REGIONAL":"MATO GROSSO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"juliana.lima@agroquima.com.br"},{"FILIAL":27,"SIGLA":"URU","LOJA":"URUAÇU","ESTADO":"GO","GERENTE":"EDVANDO JOSE","SUPERVISOR":"NIVEA ALVES","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f27@agroquima.com.br"},{"FILIAL":28,"SIGLA":"MOR","LOJA":"MORRINHOS","ESTADO":"GO","GERENTE":"ABEL HANUN","SUPERVISOR":"PAULA REGINA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f28@agroquima.com.br"},{"FILIAL":29,"SIGLA":"CON","LOJA":"CONFRESA","ESTADO":"MT","GERENTE":"AKYLLA OLIVEIRA","SUPERVISOR":"FELIPE ANDRADE","REGIONAL":"MATO GROSSO","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f29@agroquima.com.br"},{"FILIAL":30,"SIGLA":"FOR","LOJA":"FORMOSA","ESTADO":"GO","GERENTE":"DANIEL BARREIRA","SUPERVISOR":"JULIANA MARIA","REGIONAL":"NABIO BARROS","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f30@agroquima.com.br"},{"FILIAL":31,"SIGLA":"JUS","LOJA":"JUSSARA","ESTADO":"GO","GERENTE":"CLESIO ALVES","SUPERVISOR":"MARIANNE SAHARA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f31@agroquima.com.br"},{"FILIAL":32,"SIGLA":"XRA","LOJA":"XINGUARA","ESTADO":"PA","GERENTE":"WILLIAN ANTIGO","SUPERVISOR":"LEONICE MORAIS","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f32@agroquima.com.br"},{"FILIAL":34,"SIGLA":"POR","LOJA":"PORANGATU","ESTADO":"GO","GERENTE":"ANTONIO CARLOS","SUPERVISOR":"ALLYNE LUCENA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f34@agroquima.com.br"},{"FILIAL":35,"SIGLA":"PLA","LOJA":"PONTES E LACERDA","ESTADO":"MT","GERENTE":"MARCELO MULLER","SUPERVISOR":"RENATA COSTA","REGIONAL":"MATO GROSSO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f35@agroquima.com.br"},{"FILIAL":36,"SIGLA":"GRA","LOJA":"GOIANIRA","ESTADO":"GO","GERENTE":"","SUPERVISOR":"HENISLEY SABINO","REGIONAL":"","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"henisley.sabino@agroquima.com.br"},{"FILIAL":37,"SIGLA":"CAN","LOJA":"CANARANA","ESTADO":"MT","GERENTE":"LEONARDO FREITAS","SUPERVISOR":"","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f37@agroquima.com.br"},{"FILIAL":38,"SIGLA":"GUR","LOJA":"GURUPI","ESTADO":"TO","GERENTE":"ALDAI LEMOS","SUPERVISOR":"RENATA  CERQUEIRA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f38@agroquima.com.br"},{"FILIAL":40,"SIGLA":"RIA","LOJA":"RIALMA","ESTADO":"GO","GERENTE":"NATALINO NETO","SUPERVISOR":"ROSILDA CURSINO","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f40@agroquima.com.br"},{"FILIAL":41,"SIGLA":"ALT","LOJA":"ALTAMIRA","ESTADO":"PA","GERENTE":"","SUPERVISOR":"JOSIMARA CABRAL","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f41@agroquima.com.br"}];
+const REGIONAIS_BASE=[{"FILIAL":1,"SIGLA":"MTZ","LOJA":"GOIANIA","ESTADO":"GO","GERENTE":"REVALINO NETO","SUPERVISOR":"ERON LUIZ","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f01@agroquima.com.br"},{"FILIAL":3,"SIGLA":"ARG","LOJA":"ARAGUAÍNA","ESTADO":"TO","GERENTE":"FABIO AUGUSTO","SUPERVISOR":"MAGNO ALVES","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"magno.abreu@agroquima.com.br"},{"FILIAL":4,"SIGLA":"RVD","LOJA":"RIO VERDE","ESTADO":"GO","GERENTE":"WENDER PARTATA","SUPERVISOR":"NATANIELLE VARGAS","REGIONAL":"WENDER PARTATA","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f04@agroquima.com.br"},{"FILIAL":5,"SIGLA":"UBR","LOJA":"UBERLÂNDIA","ESTADO":"MG","GERENTE":"JOÃO CLÁUDIO","SUPERVISOR":"GISELE MARIA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"gisele@agroquima.com.br"},{"FILIAL":10,"SIGLA":"MAR","LOJA":"MARABÁ","ESTADO":"PA","GERENTE":"ENIO JOSAFE","SUPERVISOR":"LUCAS DAMACENO","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f10@agroquima.com.br"},{"FILIAL":11,"SIGLA":"JAT","LOJA":"JATAI","ESTADO":"GO","GERENTE":"RENATO TEODORO","SUPERVISOR":"LUBIA SILVA","REGIONAL":"WENDER PARTATA","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"lubia@agroquima.com.br"},{"FILIAL":12,"SIGLA":"CRI","LOJA":"CRISTALINA","ESTADO":"GO","GERENTE":"LORENA MOISES","SUPERVISOR":"MARCIA DE OLIVEIRA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"marcia@agroquima.com.br"},{"FILIAL":14,"SIGLA":"RED","LOJA":"REDENÇÃO","ESTADO":"PA","GERENTE":"ANDERSON PEREIRA","SUPERVISOR":"BARBARA PEREIRA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f14@agroquima.com.br"},{"FILIAL":16,"SIGLA":"IMP","LOJA":"IMPERATRIZ","ESTADO":"MA","GERENTE":"IALE MILHOMEM","SUPERVISOR":"ROSIANE CANDIDO","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f16@agroquima.com.br"},{"FILIAL":17,"SIGLA":"BAR","LOJA":"BARRA DO GARÇAS","ESTADO":"MT","GERENTE":"VINICIUS BRITO","SUPERVISOR":"KARINI SOARES","REGIONAL":"MATO GROSSO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"karini.soares@agroquima.com.br"},{"FILIAL":19,"SIGLA":"PAL","LOJA":"PALMAS","ESTADO":"TO","GERENTE":"MARLON GERMANO","SUPERVISOR":"PATRICIA PEREIRA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f19@agroquima.com.br"},{"FILIAL":21,"SIGLA":"MOZ","LOJA":"MOZARLÂNDIA","ESTADO":"GO","GERENTE":"THIAGO VAZ","SUPERVISOR":"NÚBIA GASPAROTTI","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f21@agroquima.com.br"},{"FILIAL":22,"SIGLA":"PGM","LOJA":"PARAGOMINAS","ESTADO":"PA","GERENTE":"CLEONE ALMEIDA","SUPERVISOR":"ARTHUR  SILVA","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f22@agroquima.com.br"},{"FILIAL":23,"SIGLA":"SFX","LOJA":"SÃO FELIX DO XINGU","ESTADO":"PA","GERENTE":"PEDRO MACIEL","SUPERVISOR":"LANNA  KEROLAYNE","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f23@agroquima.com.br"},{"FILIAL":25,"SIGLA":"FCB","LOJA":"CUIABÁ","ESTADO":"MT","GERENTE":"GEOVANNY VIGILATO","SUPERVISOR":"JULIANA LIMA","REGIONAL":"MATO GROSSO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"juliana.lima@agroquima.com.br"},{"FILIAL":27,"SIGLA":"URU","LOJA":"URUAÇU","ESTADO":"GO","GERENTE":"EDVANDO JOSE","SUPERVISOR":"NIVEA ALVES","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f27@agroquima.com.br"},{"FILIAL":28,"SIGLA":"MOR","LOJA":"MORRINHOS","ESTADO":"GO","GERENTE":"ABEL HANUN","SUPERVISOR":"PAULA REGINA","REGIONAL":"NABIO BARROS","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f28@agroquima.com.br"},{"FILIAL":29,"SIGLA":"CON","LOJA":"CONFRESA","ESTADO":"MT","GERENTE":"AKYLLA OLIVEIRA","SUPERVISOR":"FELIPE ANDRADE","REGIONAL":"MATO GROSSO","AUDITOR":"CARLOS POGGIAN","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f29@agroquima.com.br"},{"FILIAL":30,"SIGLA":"FOR","LOJA":"FORMOSA","ESTADO":"GO","GERENTE":"DANIEL BARREIRA","SUPERVISOR":"JULIANA MARIA","REGIONAL":"NABIO BARROS","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f30@agroquima.com.br"},{"FILIAL":31,"SIGLA":"JUS","LOJA":"JUSSARA","ESTADO":"GO","GERENTE":"CLESIO ALVES","SUPERVISOR":"MARIANNE SAHARA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f31@agroquima.com.br"},{"FILIAL":32,"SIGLA":"XRA","LOJA":"XINGUARA","ESTADO":"PA","GERENTE":"WILLIAN ANTIGO","SUPERVISOR":"LEONICE MORAIS","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f32@agroquima.com.br"},{"FILIAL":34,"SIGLA":"POR","LOJA":"PORANGATU","ESTADO":"GO","GERENTE":"ANTONIO CARLOS","SUPERVISOR":"ALLYNE LUCENA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f34@agroquima.com.br"},{"FILIAL":35,"SIGLA":"PLA","LOJA":"PONTES E LACERDA","ESTADO":"MT","GERENTE":"MARCELO MULLER","SUPERVISOR":"RENATA COSTA","REGIONAL":"MATO GROSSO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f35@agroquima.com.br"},{"FILIAL":37,"SIGLA":"CAN","LOJA":"CANARANA","ESTADO":"MT","GERENTE":"LEONARDO FREITAS","SUPERVISOR":"","REGIONAL":"SERGIO ADRIANO","AUDITOR":"JOÃO VITOR MENDES","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f37@agroquima.com.br"},{"FILIAL":38,"SIGLA":"GUR","LOJA":"GURUPI","ESTADO":"TO","GERENTE":"ALDAI LEMOS","SUPERVISOR":"RENATA  CERQUEIRA","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f38@agroquima.com.br"},{"FILIAL":40,"SIGLA":"RIA","LOJA":"RIALMA","ESTADO":"GO","GERENTE":"NATALINO NETO","SUPERVISOR":"ROSILDA CURSINO","REGIONAL":"SERGIO ADRIANO","AUDITOR":"FÁBIO RIBEIRO","CORDENADOR":"ADRIANO SANTOS","REGIÃO":"SUL","Email Supervisor":"supervisoradm.f40@agroquima.com.br"},{"FILIAL":41,"SIGLA":"ALT","LOJA":"ALTAMIRA","ESTADO":"PA","GERENTE":"","SUPERVISOR":"JOSIMARA CABRAL","REGIONAL":"LEANDRO CAMPOS","AUDITOR":"GUILHERME LACERDA","CORDENADOR":"PATRICK LIMA","REGIÃO":"NORTE","Email Supervisor":"supervisoradm.f41@agroquima.com.br"}];
+// Filiais 13 (FAG), 24 (FAP) e 36 (GRA) só faturam; a responsável é sempre a "Filial Pedido" do CFOP.
+const IGNORAR_FILIAIS=new Set(["FAG","FAP","GRA"]);
 const SB_URL="https://yeburvkopwbmnfcmthtz.supabase.co";
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllYnVydmtvcHdibW5mY210aHR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2ODk5NDMsImV4cCI6MjEwODI2NTk0M30.3t-4Q8SM9XV0OdQLHktMUmKNItg1byBkyv0HGN3B-74";;
 let D={meta:{vazio:true},filiais:[],tendencia:[],dev_detalhes:[],FM:{}};
@@ -784,8 +786,7 @@ function renderFilTable(){
     rows=rows.filter(f=>filsComLinha.has(f.Filial));
   }
   rows=rows.filter(f=>(!regional||f.regional===regional)&&(!regiao||f.regiao===regiao));
-  const PICKUP_SET=['FAG','FAP'];
-  rows=rows.filter(f=>(f.dev_val||0)>0||(f.vnd_val||0)>0||PICKUP_SET.includes(f.Filial));
+  rows=rows.filter(f=>(f.dev_val||0)>0||(f.vnd_val||0)>0);
   const tm={};D.motivos_filial.forEach(m=>{if(ano&&String(m.ano)!==ano)return;const o=tm[m.filial]||(tm[m.filial]={});o[m.motivo]=(o[m.motivo]||0)+m.valor;});
   rows.forEach(f=>{const o=tm[f.Filial]||{};const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];f.mot_top=e?e[0]:'';f.mot_pct=e&&f.dev_val?e[1]/f.dev_val*100:null;f.tkt=f.notas?f.dev_val/f.notas:null;});
   const s=SS.FIL;
@@ -809,16 +810,15 @@ function renderFilTable(){
     </tr></thead><tbody>
     ${rows.map(f=>{
       const num=FM[f.Filial]?FM[f.Filial].num:'?';
-      const isPickup=f.Filial==='FAG'||f.Filial==='FAP';
-      const p=isPickup?null:f.pct;const cls=p>6?'ar':p>3.5?'wr':'';
+      const p=f.pct;const cls=p>6?'ar':p>3.5?'wr':'';
       const ptag=p==null?'<span class="tag tb">—</span>':p>6?`<span class="tag tr">${fp(p)}</span>`:p>3.5?`<span class="tag ta">${fp(p)}</span>`:`<span class="tag tg">${fp(p)}</span>`;
       return `<tr class="${cls}">
-        <td><strong>${num} · ${f.Filial}</strong>${isPickup?' <span class="tag tb" title="Ponto de retirada">RET</span>':''}</td>
+        <td><strong>${num} · ${f.Filial}</strong></td>
         <td>${f.loja||FM[f.Filial]?.loja||'—'}</td>
         <td>${f.estado||FM[f.Filial]?.estado||'—'}</td>
         <td>${f.regional||'—'}</td><td>${f.gerente||'—'}</td>
         <td>${f.supervisor||'—'}</td><td>${f.auditor||'—'}</td>
-        <td class="r">${isPickup?'<span class="tag tb">Retirada</span>':fmtM(f.vnd_val)}</td>
+        <td class="r">${fmtM(f.vnd_val)}</td>
         <td class="r"><strong>${fmtM(f.dev_val)}</strong></td>
         <td class="r">${(f.dev_qtd||0).toLocaleString('pt-BR')}</td>
         <td class="r">${f.notas||0}</td>
@@ -1102,8 +1102,8 @@ function renderIns(){
     obs.push(`<li><b>${c.fil_diff} NCs</b> emitidas em filial diferente da do pedido — todas tratadas pela <b>Filial do Pedido</b>.</li>`);
     if(c.multi_motivo)obs.push(`<li><b>${c.multi_motivo} NFs</b> têm NCs com motivos diferentes; cada NC mantém seu próprio motivo.</li>`);
   }
+  if(c&&c.sem_filial_pedido&&c.sem_filial_pedido.length)obs.push(`<li><b>${c.sem_filial_pedido.length} NCs</b> (${fmtM(c.sem_filial_pedido.reduce((a,x)=>a+x.valor,0))}) sem devolução no CFOP e sem Filial do Pedido identificável — fora dos totais.</li>`);
   obs.push(`<li>Motivo “Outros motivos”: ${fmtM(outros)}${D.resumo.total_dev?' ('+(outros/D.resumo.total_dev*100).toFixed(0)+'%)':''} — requer categorização.</li>`);
-  obs.push('<li>Filiais 13 (FAG) e 24 (FAP): pontos de retirada sem vendas próprias; devoluções atribuídas pela Filial do Pedido.</li>');
   if(M.sem_vnd_linha)obs.push('<li>Vendas disponíveis só por filial (acumulado do ano): taxa por linha, cliente e mês não é calculável.</li>');
   if(M.avisos&&M.avisos.length)obs.push(`<li>${M.avisos.length} aviso(s) na importação — ver janela “Atualizar dados”.</li>`);
 
@@ -1111,7 +1111,7 @@ function renderIns(){
     <div class="abox blue">
       <span style="font-size:18px">&#x1F4A1;</span>
       <div><strong>Análise: ${esc(dv_label)} · ${n_filiais} filiais ativas · valor = Nota de Crédito · filial = Filial do Pedido</strong><br>
-      ${esc(M.vendas_ref||'')}${M.vendas_ref?' · ':''}Filiais 13-FAG e 24-FAP são pontos de retirada sem vendas próprias.</div>
+      ${esc(M.vendas_ref||'')}</div>
     </div>
     <div class="ins-grid">
       <div class="ins-card">
@@ -1344,7 +1344,7 @@ function buildD(inp){
   if(!ncAll.length)throw new Error('Nenhuma nota de crédito encontrada no arquivo.');
   const isDev=n=>normU(n.tipo).startsWith('DEV');
   const ncDev=ncAll.filter(isDev),ncExc=ncAll.filter(n=>!isDev(n));
-  ncAll.forEach(n=>{if(!REG[n.sig])av.push('Filial '+n.sig+' (NC '+n.num+') não existe na Base Regionais.');});
+  ncAll.forEach(n=>{if(!REG[n.sig]&&!IGNORAR_FILIAIS.has(n.sig))av.push('Filial '+n.sig+' (NC '+n.num+') não existe na Base Regionais.');});
 
   // ── Movimentação CFOP (itens devolvidos) ───────────────────────────────────
   const T2=readTbl(inp.cf,['filial','filialpedido','nnota','nnotaorigem','emissao','produto','linhaproduto','vlrprod'],'Movimentação CFOP');
@@ -1362,8 +1362,10 @@ function buildD(inp){
 
   // ── Cruzamento NC × CFOP  (NF da NC = NF de origem do CFOP) ───────────────
   const det=[],ncSemCfop=[];let filDiff=0;
+  const semFilial=[];
   ncDev.forEach(n=>{
-    const ls=n.nf?cfBy.get(n.nf):null;
+    const ls0=n.nf?cfBy.get(n.nf):null;
+    const ls=ls0?ls0.filter(l=>!IGNORAR_FILIAIS.has(l.fp)):null;
     const soma=ls?ls.reduce((a,l)=>a+l.val,0):0;
     const ano=n.dt?n.dt.y:0,mes=n.dt?n.dt.m:0;
     if(ls&&ls.length&&soma>0){
@@ -1372,18 +1374,22 @@ function buildD(inp){
       vals[vals.length-1]=r2(vals[vals.length-1]+n.cred-vals.reduce((a,b)=>a+b,0));
       ls.forEach((l,i)=>det.push({Filial:l.fp,ANO:ano,MES:mes,'N° Nota':n.key,Produto:l.prod,'Linha Produto':l.linha,'Sub Linha':l.sub,
         'Vlr. Prod.':vals[i],'Cliente(NF.Origem)':l.cli||n.cliente,'Vendedor - 1':l.vend,CFOP:l.cfop,Motivo:n.motivo,NFO:n.nf}));
+    }else if(IGNORAR_FILIAIS.has(n.sig)){
+      semFilial.push({nc:n.num,nf:n.nf,cliente:n.cliente,motivo:n.motivo,valor:n.cred,dt:fmtDT(n.dt)});
     }else{
       ncSemCfop.push({filial:n.sig,nc:n.num,nf:n.nf,cliente:n.cliente,motivo:n.motivo,valor:n.cred,dt:fmtDT(n.dt)});
       det.push({Filial:n.sig,ANO:ano,MES:mes,'N° Nota':n.key,Produto:'(NC sem item no CFOP)','Linha Produto':'SEM DETALHE','Sub Linha':'',
         'Vlr. Prod.':r2(n.cred),'Cliente(NF.Origem)':n.cliente,'Vendedor - 1':'',CFOP:'',Motivo:n.motivo,NFO:n.nf});
     }
   });
+  const ncUsed=ncDev.filter(n=>!semFilial.some(x=>x.nc===n.num&&normU(n.sig)&&IGNORAR_FILIAIS.has(n.sig)));
   const nfComNC=new Set(ncAll.map(n=>n.nf).filter(Boolean));
   const cfSemNc=[];
   cfBy.forEach((ls,nfo)=>{
     if(nfComNC.has(nfo))return;
     cfSemNc.push({filial:modeOf(ls.map(l=>l.fp)),nf_orig:nfo,nf_dev:ls[0].nfDev,cliente:ls[0].cli,valor:r2(ls.reduce((a,l)=>a+l.val,0)),itens:ls.length,dt:fmtDT(ls[0].dt)});
   });
+  for(let i=cfSemNc.length-1;i>=0;i--)if(IGNORAR_FILIAIS.has(cfSemNc[i].filial))cfSemNc.splice(i,1);
   cfSemNc.sort((a,b)=>b.valor-a.valor);ncSemCfop.sort((a,b)=>b.valor-a.valor);
   const motByNf={};ncDev.forEach(n=>{if(!n.nf)return;(motByNf[n.nf]=motByNf[n.nf]||new Set()).add(n.motivo);});
   const multiMot=Object.values(motByNf).filter(s=>s.size>1).length;
@@ -1449,11 +1455,11 @@ function buildD(inp){
   const cfopTot=r2(lines.reduce((a,l)=>a+l.val,0));
   const meta={fonte:'import',gerado:new Date().toISOString(),
     periodo:dMin?(MESES[dMin.m-1]+'/'+dMin.y+' – '+MESES[dMax.m-1]+'/'+dMax.y):'',dt_ini:fmtDT(dMin),dt_fim:fmtDT(dMax),
-    ano_vendas:anoV,anos,n_nc:ncAll.length,n_nc_dev:ncDev.length,
+    ano_vendas:anoV,anos,n_nc:ncAll.length,n_nc_dev:ncUsed.length,regras:2,
     vendas_ref:semVendas?'sem base de vendas':'vendas '+anoV+' até '+fmtDT(dMax),sem_vendas:semVendas,
     sem_vnd_linha:true,sem_vnd_cliente:true,sem_vnd_mensal:true,
     arquivos:inp.nomes||{},avisos:av.slice(0,60),vmap,
-    concil:{nc_dev:ncDev.length,nc_dev_val:r2(ncDev.reduce((a,n)=>a+n.cred,0)),
+    concil:{nc_dev:ncUsed.length,nc_dev_val:r2(ncUsed.reduce((a,n)=>a+n.cred,0)),sem_filial_pedido:semFilial,
       nc_sem_cfop:ncSemCfop,cfop_sem_nc:cfSemNc,fil_diff:filDiff,multi_motivo:multiMot,
       excl_n:ncExc.length,excl_val:r2(ncExc.reduce((a,n)=>a+n.cred,0)),excl_tipos:[...new Set(ncExc.map(n=>n.tipo))],
       cfop_linhas:lines.length,cfop_nfs:new Set(lines.map(l=>l.nfDev)).size,cfop_val:cfopTot}};
@@ -1515,11 +1521,12 @@ function refreshTopbar(){
   if(bn){
     if(M.vazio){bn.style.display='flex';bn.className='abox blue';bn.innerHTML='<span style="font-size:18px">&#x1F4E5;</span><div><strong>'+(SB_STATUS||'Painel sem dados.')+'</strong><br>Clique em <b>⟳ Atualizar dados</b> e importe as planilhas de Notas de Crédito e CFOP (e, se quiser a taxa Dev/Venda, a de vendas). A Base Regionais já está embutida.</div>';}
     else if(M.offline){bn.style.display='flex';bn.className='abox red';bn.innerHTML='<span style="font-size:18px">&#x26A0;&#xFE0F;</span><div><strong>Sem conexão com a base online.</strong> Mostrando a última cópia salva neste navegador — pode estar desatualizada.</div>';}
+    else if(M.regras!==2){bn.style.display='flex';bn.className='abox red';bn.innerHTML='<span style="font-size:18px">&#x26A0;&#xFE0F;</span><div><strong>Base gerada com regras anteriores.</strong> Reimporte as planilhas (⟳ Atualizar dados) para aplicar a regra atual de Filial do Pedido.</div>';}
     else bn.style.display='none';
   }
   const f=document.getElementById('mot-fonte');
   if(f)f.innerHTML=M.vazio?'<strong>Fonte: nenhuma base importada.</strong>':`<strong>Fonte: ${(M.n_nc_dev||0).toLocaleString('pt-BR')} Notas de Crédito de devolução · ${esc(M.periodo)} · valor = Nota de Crédito · filial = Filial do Pedido</strong><br>
-    ${c.excl_n?`${c.excl_n} NCs de tipo ${esc((c.excl_tipos||[]).join(' / '))} (R$ ${(c.excl_val/1e3).toFixed(0)} mil) não são devolução de mercadoria e ficaram fora. `:''}Filiais 13 (FAG) e 24 (FAP) são pontos de retirada sem vendas próprias.`;
+    ${c.excl_n?`${c.excl_n} NCs de tipo ${esc((c.excl_tipos||[]).join(' / '))} (R$ ${(c.excl_val/1e3).toFixed(0)} mil) não são devolução de mercadoria e ficaram fora. `:''}`;
 }
 function applyData(nd){
   D=nd;recalc();resetDyn();refreshYears();refreshTopbar();
@@ -1542,7 +1549,8 @@ async function sbRpc(fn,body){
 function cacheSave(row){try{localStorage.setItem(CACHE_KEY,JSON.stringify(row));}catch(e){}}
 function cacheLoad(){try{const s=localStorage.getItem(CACHE_KEY);return s?JSON.parse(s):null;}catch(e){return null;}}
 function fromRow(row,offline){
-  const d=row.payload;d.meta=d.meta||{};d.meta.versao=row.id;d.meta.publicado=row.criado_em;if(offline)d.meta.offline=true;syncReg(d);return d;
+  const d=row.payload;
+  ['filiais','filial_ano','filial_linha','motivos_filial'].forEach(k=>{if(d[k])d[k]=d[k].filter(x=>!IGNORAR_FILIAIS.has(x.Filial||x.filial));});d.meta=d.meta||{};d.meta.versao=row.id;d.meta.publicado=row.criado_em;if(offline)d.meta.offline=true;syncReg(d);return d;
 }
 async function initRemote(){
   try{
@@ -1592,6 +1600,7 @@ async function processUpd(){
       • Período das NCs: <b>${esc(nd.meta.dt_ini)} a ${esc(nd.meta.dt_fim)}</b><br>
       • NCs de devolução: <b>${c.nc_dev}</b> · R$ <b>${nd.resumo.total_dev.toLocaleString('pt-BR',{maximumFractionDigits:0})}</b>${c.excl_n?` · fora (pgto indevido/duplicidade): ${c.excl_n} (R$ ${c.excl_val.toLocaleString('pt-BR',{maximumFractionDigits:0})})`:''}<br>
       • NCs com item no CFOP: <b>${c.nc_dev-c.nc_sem_cfop.length}</b> · sem item: <b>${c.nc_sem_cfop.length}</b> (R$ ${c.nc_sem_cfop.reduce((a,x)=>a+x.valor,0).toLocaleString('pt-BR',{maximumFractionDigits:0})})<br>
+      ${c.sem_filial_pedido&&c.sem_filial_pedido.length?`• NCs sem Filial do Pedido identificável: <b>${c.sem_filial_pedido.length}</b> (R$ ${c.sem_filial_pedido.reduce((a,x)=>a+x.valor,0).toLocaleString('pt-BR',{maximumFractionDigits:0})}) — ficam fora dos totais<br>`:''}
       • Devoluções no CFOP sem NC: <b>${c.cfop_sem_nc.length}</b> NFs (R$ ${c.cfop_sem_nc.reduce((a,x)=>a+x.valor,0).toLocaleString('pt-BR',{maximumFractionDigits:0})}) — não entram no valor<br>
       • Vendas: <b>${nd.meta.sem_vendas?'não informadas — a taxa Dev/Venda não será calculada':esc(nd.meta.vendas_ref)+' · R$ '+nd.resumo.total_vnd.toLocaleString('pt-BR',{maximumFractionDigits:0})+' · taxa geral '+nd.resumo.taxa_geral.toFixed(2)+'%'}</b>
       ${nd.meta.avisos.length?'<br><br><b>Avisos:</b><ul>'+nd.meta.avisos.slice(0,12).map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':''}
@@ -1741,7 +1750,7 @@ function renderExe(){
   const topN=[...ncm.values()].sort((a,b)=>b.val-a.val).slice(0,15);
   document.getElementById('exe-top').innerHTML=`<div class="tw" id="exe-top-w"><table><thead><tr><th>NC</th><th>Filial do Pedido</th><th>Cliente</th><th>Motivo</th><th>Mês</th><th class="r">Valor</th></tr></thead><tbody>${topN.map(n=>{
     const fs=Object.entries(n.fil).sort((a,b)=>b[1]-a[1])[0][0];
-    return `<tr><td>${esc(n.k)}</td><td>${esc(filLblSafe(fs))}</td><td>${esc(n.cli)}</td><td>${esc(n.mot)}</td><td>${MESES[(n.mes||1)-1]}/${n.ano}</td><td class="r"><strong>${fmt(n.val)}</strong></td></tr>`;}).join('')}</tbody></table></div>`;
+    return `<tr><td>${esc(String(n.k).split('-').pop())}</td><td>${esc(filLblSafe(fs))}</td><td>${esc(n.cli)}</td><td>${esc(n.mot)}</td><td>${MESES[(n.mes||1)-1]}/${n.ano}</td><td class="r"><strong>${fmt(n.val)}</strong></td></tr>`;}).join('')}</tbody></table></div>`;
 
   // Conciliação
   const c=M.concil;
@@ -1756,6 +1765,7 @@ function renderExe(){
       <div class="kpi red"><div class="kl">Devolução no CFOP sem NC</div><div class="kv">${c.cfop_sem_nc.length}</div><div class="ks">${fmtM(sNc)} · NÃO entram no valor</div></div>
       <div class="kpi"><div class="kl">Filial da NC ≠ Filial do Pedido</div><div class="kv">${c.fil_diff}</div><div class="ks">tratadas pela Filial do Pedido</div></div>
       <div class="kpi"><div class="kl">NFs com mais de um motivo</div><div class="kv">${c.multi_motivo}</div><div class="ks">NCs diferentes sobre a mesma NF</div></div>
+      ${c.sem_filial_pedido&&c.sem_filial_pedido.length?`<div class="kpi amber"><div class="kl">NCs sem Filial do Pedido</div><div class="kv">${c.sem_filial_pedido.length}</div><div class="ks">${fmtM(c.sem_filial_pedido.reduce((a,x)=>a+x.valor,0))} · fora dos totais</div></div>`:''}
       <div class="kpi"><div class="kl">NCs fora (pgto indevido/duplic.)</div><div class="kv">${c.excl_n}</div><div class="ks">${fmtM(c.excl_val)} · não são devolução</div></div>
     </div>
     <div class="cgrid">
