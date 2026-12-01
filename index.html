@@ -146,6 +146,10 @@ tr.ar td{background:#fff2f2!important}tr.wr td{background:#fffbe6!important}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#002B5B;color:#fff;padding:9px 18px;border-radius:20px;font-size:12px;opacity:0;transition:.3s;z-index:600;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .concl ul{padding-left:18px}.concl li{font-size:12.5px;line-height:1.6;margin-bottom:4px;color:#333}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{background:rgba(255,255,255,.12)}
+th .si{opacity:.8;font-size:10px}
+.org-sel{border:1px solid #c0d0e8;border-radius:6px;padding:3px 8px;font-size:12px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -266,6 +270,13 @@ tr.ar td{background:#fff2f2!important}tr.wr td{background:#fffbe6!important}
   <div class="sh"><div class="sh-title">Linha de Produto × Motivo (R$)</div>
     <div class="sh-acts"><button class="icon-btn" data-tip="Exportar CSV" onclick="exportTableCSV('exe-mat-lin-w','linha_x_motivo')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></button></div></div>
   <div id="exe-mat-lin" style="margin-bottom:16px"></div>
+  <div class="sh"><div class="sh-title">Visão organizacional
+      <select id="exe-grp" class="org-sel" onchange="renderExe()"><option value="regional">Regional</option><option value="auditor">Auditor</option><option value="gerente">Gerente</option><option value="supervisor">Supervisor</option><option value="coordenador">Coordenador</option><option value="regiao">Região</option></select></div>
+    <div class="sh-acts"><button class="icon-btn" data-tip="Exportar CSV" onclick="exportTableCSV('exe-org-w','visao_organizacional')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></button></div></div>
+  <div id="exe-org" style="margin-bottom:16px"></div>
+  <div class="sh"><div class="sh-title">Maiores notas de crédito (top 15)</div>
+    <div class="sh-acts"><button class="icon-btn" data-tip="Exportar CSV" onclick="exportTableCSV('exe-top-w','maiores_ncs')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></button></div></div>
+  <div id="exe-top" style="margin-bottom:16px"></div>
   <div class="sec">&#x1F50E; Conciliação e qualidade dos dados (NC × CFOP)</div>
   <div id="exe-conc"></div>
 </div>
@@ -775,11 +786,13 @@ function renderFilTable(){
   rows=rows.filter(f=>(!regional||f.regional===regional)&&(!regiao||f.regiao===regiao));
   const PICKUP_SET=['FAG','FAP'];
   rows=rows.filter(f=>(f.dev_val||0)>0||(f.vnd_val||0)>0||PICKUP_SET.includes(f.Filial));
+  const tm={};D.motivos_filial.forEach(m=>{if(ano&&String(m.ano)!==ano)return;const o=tm[m.filial]||(tm[m.filial]={});o[m.motivo]=(o[m.motivo]||0)+m.valor;});
+  rows.forEach(f=>{const o=tm[f.Filial]||{};const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];f.mot_top=e?e[0]:'';f.mot_pct=e&&f.dev_val?e[1]/f.dev_val*100:null;f.tkt=f.notas?f.dev_val/f.notas:null;});
   const s=SS.FIL;
   rows.sort((a,b)=>{const av=a[s.c]??-Infinity,bv=b[s.c]??-Infinity;return av<bv?s.d:av>bv?-s.d:0;});
   document.getElementById('fil-count').textContent=`${rows.length} filiais`;
   const tblId='fil-table';
-  const cols=['Nº · Filial','Loja','UF','Regional','Gerente','Supervisor','Auditor','Venda Total','Dev. R$','Itens Dev.','NCs','% Dev/Venda'];
+  const cols=['Nº · Filial','Loja','UF','Regional','Gerente','Supervisor','Auditor','Venda Total','Dev. R$','Itens Dev.','NCs','Ticket médio','Principal motivo','% Dev/Venda'];
   buildColPanel('fil-cols',tblId,cols);
   document.getElementById('fil-tbl').innerHTML=`<div class="tw" id="${tblId}"><table>
     <thead><tr>
@@ -791,6 +804,7 @@ function renderFilTable(){
       ${th('Dev. R$','dev_val','FIL','renderFilTable',true)}
       ${th('Itens Dev.','dev_qtd','FIL','renderFilTable',true)}
       ${th('NCs','notas','FIL','renderFilTable',true)}
+      ${th('Ticket médio','tkt','FIL','renderFilTable',true)}${th('Principal motivo','mot_top','FIL','renderFilTable')}
       ${th('% Dev/Venda','pct','FIL','renderFilTable',true)}
     </tr></thead><tbody>
     ${rows.map(f=>{
@@ -808,6 +822,8 @@ function renderFilTable(){
         <td class="r"><strong>${fmtM(f.dev_val)}</strong></td>
         <td class="r">${(f.dev_qtd||0).toLocaleString('pt-BR')}</td>
         <td class="r">${f.notas||0}</td>
+        <td class="r">${f.tkt?fmtK(f.tkt):'—'}</td>
+        <td>${f.mot_top?esc(f.mot_top)+' <small style="color:#888">'+f.mot_pct.toFixed(0)+'%</small>':'—'}</td>
         <td class="r">${ptag}</td>
       </tr>`;
     }).join('')}
@@ -1706,6 +1722,27 @@ function renderExe(){
   document.getElementById('exe-mat-fil').innerHTML=heatTbl('exe-mat-fil-w','Filial (do Pedido)',cellsOf(byFil.slice(0,16),d=>d.Filial),colsM,r=>esc(filLblSafe(r.k)),exFil);
   document.getElementById('exe-mat-lin').innerHTML=heatTbl('exe-mat-lin-w','Linha de Produto',cellsOf(byLin,d=>d['Linha Produto']),colsM,r=>esc(r.k.replace('LINHA ','').trim()));
 
+  // Visão organizacional
+  const grp=$v('exe-grp')||'regional';const flm=Object.fromEntries(D.filiais.map(f=>[f.Filial,f]));
+  const gv=sig=>(flm[sig]||{})[grp]||'(sem cadastro)';
+  const vOk=fullRange&&(!ano||String(M.ano_vendas)===ano);
+  const gVnd={},gFil={};filsReg.forEach(f=>{const k=gv(f.Filial);gVnd[k]=(gVnd[k]||0)+(f.vnd_val||0);});
+  rows.forEach(d=>{const k=gv(d.Filial);(gFil[k]=gFil[k]||new Set()).add(d.Filial);});
+  const gRows=exeAgg(rows,d=>gv(d.Filial)).map(a=>{
+    const sub=rows.filter(d=>gv(d.Filial)===a.k);const mm=exeAgg(sub,d=>d.Motivo);
+    const ou=(mm.find(m=>m.k==='Outros motivos')||{val:0}).val;const v=vOk?(gVnd[a.k]||0):0;
+    return `<tr><td><strong>${esc(a.k)}</strong></td><td class="r">${gFil[a.k]?gFil[a.k].size:0}</td><td class="r"><strong>${fmt(a.val)}</strong></td><td class="r">${tot?(a.val/tot*100).toFixed(1):0}%</td><td class="r">${a.ncs.size}</td>
+      <td class="r">${v?fmtM(v):'—'}</td><td class="r">${v>0?`<span class="tag ${a.val/v*100>6?'tr':a.val/v*100>3.5?'ta':'tg'}">${fp(a.val/v*100)}</span>`:'<span class="tag tb">—</span>'}</td>
+      <td>${mm[0]?esc(mm[0].k):'—'} <small style="color:#888">${mm[0]&&a.val?(mm[0].val/a.val*100).toFixed(0)+'%':''}</small></td><td class="r">${a.val?(ou/a.val*100).toFixed(1):0}%</td></tr>`;}).join('');
+  document.getElementById('exe-org').innerHTML=`<div class="tw" id="exe-org-w"><table><thead><tr><th>${esc(grp.charAt(0).toUpperCase()+grp.slice(1))}</th><th class="r">Filiais</th><th class="r">Devolvido</th><th class="r">% do total</th><th class="r">NCs</th><th class="r">Vendas</th><th class="r">% Dev/Venda</th><th>Principal motivo</th><th class="r">% Outros motivos</th></tr></thead><tbody>${gRows}</tbody></table></div>`;
+  // Maiores NCs
+  const ncm=new Map();
+  rows.forEach(d=>{const k=d['N° Nota'];if(!ncm.has(k))ncm.set(k,{k,val:0,fil:{},cli:d['Cliente(NF.Origem)'],mot:d.Motivo,mes:d.MES,ano:d.ANO});const o=ncm.get(k);o.val+=d['Vlr. Prod.'];o.fil[d.Filial]=(o.fil[d.Filial]||0)+d['Vlr. Prod.'];});
+  const topN=[...ncm.values()].sort((a,b)=>b.val-a.val).slice(0,15);
+  document.getElementById('exe-top').innerHTML=`<div class="tw" id="exe-top-w"><table><thead><tr><th>NC</th><th>Filial do Pedido</th><th>Cliente</th><th>Motivo</th><th>Mês</th><th class="r">Valor</th></tr></thead><tbody>${topN.map(n=>{
+    const fs=Object.entries(n.fil).sort((a,b)=>b[1]-a[1])[0][0];
+    return `<tr><td>${esc(n.k)}</td><td>${esc(filLblSafe(fs))}</td><td>${esc(n.cli)}</td><td>${esc(n.mot)}</td><td>${MESES[(n.mes||1)-1]}/${n.ano}</td><td class="r"><strong>${fmt(n.val)}</strong></td></tr>`;}).join('')}</tbody></table></div>`;
+
   // Conciliação
   const c=M.concil;
   if(!c){document.getElementById('exe-conc').innerHTML='<div class="abox blue"><div>Conciliação disponível após importar as planilhas de NC e CFOP.</div></div>';return;}
@@ -1740,6 +1777,45 @@ function exportConc(w){
   const csv='﻿'+[hdr].concat(arr).map(r=>r.map(q).join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(w==='nc'?'nc_sem_cfop':'cfop_sem_nc')+'_agroquima.csv';a.click();
 }
+
+// ══ ORDENAÇÃO GENÉRICA: qualquer cabeçalho de qualquer tabela ═════════════════
+function sortKey(cell){
+  if(cell.dataset&&cell.dataset.sort!=null){const n=parseFloat(cell.dataset.sort);return isNaN(n)?{s:cell.dataset.sort}:{n};}
+  const t=(cell.innerText||cell.textContent||'').replace(/\s+/g,' ').trim();
+  if(t===''||t==='—'||t==='·'||t==='-')return {e:true};
+  let m=t.match(/^(?:R\$\s*)?(-?[\d.,]+)\s*(K|M|Bi|%)?$/);
+  if(m){let n;const suf=m[2];
+    if(suf)n=parseFloat(m[1].replace(/,/g,'.'))*({K:1e3,M:1e6,Bi:1e9}[suf]||1);
+    else n=parseFloat(m[1].replace(/\./g,'').replace(',','.'));
+    if(!isNaN(n))return {n};}
+  m=t.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return {n:+(m[3]+m[2]+m[1])};
+  return {s:t};
+}
+function sortTable(tb,th,idx){
+  const dir=th.dataset.dir==='desc'?'asc':(th.dataset.dir==='asc'?'desc':null);
+  const body=tb.tBodies[0];if(!body)return;
+  const rows=[...body.rows].map(r=>({r,k:sortKey(r.cells[idx]||document.createElement('td'))}));
+  const numeric=rows.some(x=>x.k.n!=null);
+  const d=dir||(numeric?'desc':'asc');
+  rows.sort((a,b)=>{
+    if(a.k.e||b.k.e)return a.k.e&&b.k.e?0:(a.k.e?1:-1);
+    let c;if(a.k.n!=null&&b.k.n!=null)c=a.k.n-b.k.n;else c=String(a.k.n!=null?a.k.n:a.k.s).localeCompare(String(b.k.n!=null?b.k.n:b.k.s),'pt-BR',{numeric:true});
+    return d==='asc'?c:-c;});
+  rows.forEach(x=>body.appendChild(x.r));
+  tb.querySelectorAll('thead th').forEach(h=>{h.dataset.dir='';const a=h.querySelector('.si');if(a)a.remove();});
+  th.dataset.dir=d;const sp=document.createElement('span');sp.className='si';sp.innerHTML=' '+(d==='asc'?'&#x2191;':'&#x2193;');th.appendChild(sp);
+}
+function sortableInit(){
+  document.querySelectorAll('table').forEach(tb=>{
+    if(tb.dataset.sx)return;tb.dataset.sx='1';
+    tb.querySelectorAll('thead th').forEach((th,i)=>{
+      if(th.hasAttribute('onclick'))return;
+      th.classList.add('sortable');th.title='Clique para ordenar';
+      th.addEventListener('click',()=>sortTable(tb,th,i));
+    });
+  });
+}
+new MutationObserver(()=>{clearTimeout(window.__sx);window.__sx=setTimeout(sortableInit,30);}).observe(document.body,{childList:true,subtree:true});
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 D=emptyD();applyData(D);
